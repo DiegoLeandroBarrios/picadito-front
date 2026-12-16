@@ -64,3 +64,18 @@ export const registerSchema = z
 export type RegisterValues = z.infer<typeof registerSchema>;
 
 export type RegisterFieldErrors = Partial<Record<keyof RegisterValues, string>>;
+
+export const loginSchema = z.object({
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .min(1, "Ingresá tu correo electrónico.")
+    .email("Ingresá un correo válido.")
+    .max(254, "El correo es demasiado largo."),
+  password: z.string().min(1, "Ingresá tu contraseña."),
+});
+
+export type LoginValues = z.infer<typeof loginSchema>;
+
+export type LoginFieldErrors = Partial<Record<keyof LoginValues, string>>;
